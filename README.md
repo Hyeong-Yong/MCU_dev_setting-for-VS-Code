@@ -4,31 +4,40 @@
 
 ## 사용법 (Windows)
 
+Git 이나 Python 이 없어도 된다. 명령어를 몰라도 된다.
+
 ### 1. 받기
 
-```powershell
-git clone https://github.com/Hyeong-Yong/MCU_dev_setting-for-VS-Code.git
-cd MCU_dev_setting-for-VS-Code
-```
-
-Git 이 아직 없으면 GitHub 의 **Code > Download ZIP** 으로 받아 풀고, 그 폴더에서 PowerShell 을 연다.
+1. 이 페이지 위쪽의 초록색 **Code** 버튼을 누르고 **Download ZIP** 을 누른다.
+2. 받은 zip 파일을 오른쪽 클릭하고 **압축 풀기** 를 누른다. 압축을 풀지 않고 zip 안에서 실행하면 동작하지 않는다.
 
 ### 2. 설치
 
-쓰는 제조사를 골라 실행한다. 여러 개를 띄어 쓸 수 있다. Python 이 없으면 먼저 설치한다.
+1. 푼 폴더 안의 **`setup.bat`** 을 더블클릭한다.
+   - `Windows의 PC 보호` 창이 나오면 **추가 정보 > 실행** 을 누른다.
+2. Git 과 Python 최신 버전을 먼저 설치한다. 이미 있으면 다음으로 넘어간다.
+   - `이 앱이 변경할 수 있도록 허용하시겠어요?` 가 나오면 **예** 를 누른다.
+3. 쓰는 제조사의 번호를 적고 Enter 를 누른다. 여러 개면 `1 2` 처럼 띄어 쓴다.
+4. J-Link 가 있으면 `y`, 없으면 `n` 을 적고 Enter 를 누른다.
+5. 끝날 때까지 기다린다. 받는 파일이 커서 시간이 걸린다.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1 stm32 jlink
-powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1 nxp jlink
-powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1 ti zynq jlink
-powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1 all
-```
-
-- winget 이 관리자 권한을 물으면 허용한다.
-- 제조사 사이트에서 직접 받아야 하는 도구는 다운로드 페이지가 열린다. 설치한 뒤 같은 명령을 다시 실행한다.
-- 여러 번 실행해도 된다. 있는 것은 건너뛴다.
+제조사 사이트에서 직접 받아야 하는 도구는 다운로드 페이지가 열린다. 설치한 뒤 `setup.bat` 을 다시 실행한다. 여러 번 실행해도 되고, 있는 것은 건너뛴다.
 
 > 설치 중 winget 패키지와 ST 번들의 사용권에 동의한 것으로 처리한다.
+
+<details>
+<summary>명령줄로 설치하기</summary>
+
+```powershell
+.\setup.bat stm32 jlink
+.\setup.bat nxp jlink
+.\setup.bat ti zynq jlink
+.\setup.bat all
+```
+
+그룹 이름을 적으면 번호를 묻지 않는다. `jlink` 는 제조사와 상관없이 같은 J-Link 소프트웨어를 설치한다. `all` 은 아래 표의 그룹을 모두 설치한다.
+
+</details>
 
 ### 3. 결과 보기
 
@@ -131,7 +140,7 @@ zip 도구는 `C:\Dev\Tools` 에 푼다. 바꾸려면 `-ToolsDir D:\tools` 를 �
 
 | 증상 | 할 일 |
 |---|---|
-| `winget 이 없다` | Microsoft Store 에서 **앱 설치 관리자** 를 설치한다 |
+| `winget 이 없다` | 열린 Microsoft Store 에서 **앱 설치 관리자** 를 설치하고 `setup.bat` 을 다시 실행한다 |
 | 설치했는데 `없음` 으로 나온다 | 새 터미널에서 다시 실행한다 |
 | `cube 를 찾지 못했다` | VSCode 를 한 번 열어 STM32 확장 설치를 끝낸 뒤 다시 실행한다 |
 | `가 이미 있지만 쓸 수 없는 버전이다` | 적힌 폴더의 이름을 바꾼 뒤 다시 실행한다 |
@@ -141,4 +150,5 @@ zip 도구는 `C:\Dev\Tools` 에 푼다. 바꾸려면 `-ToolsDir D:\tools` 를 �
 
 - **Linux**: 빈 환경에서 툴체인, OpenOCD, ST 번들(GCC, CMake, Ninja) 설치와 STM32H7 펌웨어 빌드.
 - **Windows (Wine 으로 시험)**: 툴체인과 OpenOCD 설치, PATH 등록, 컴파일러 실행.
-- **아직 확인하지 않음**: 실제 Windows PC 에서의 winget, VSCode 확장, ST 번들 설치. macOS. 보드 연결과 디버그.
+- **설치 순서와 번호 메뉴 (PowerShell 7, 가짜 winget 으로 시험)**: Git 과 Python 이 없을 때 설치, 있을 때 건너뛰기, 설치 실패 안내.
+- **아직 확인하지 않음**: 실제 Windows PC 에서의 `setup.bat`, winget, VSCode 확장, ST 번들 설치. macOS. 보드 연결과 디버그.

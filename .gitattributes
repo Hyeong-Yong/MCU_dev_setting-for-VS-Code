@@ -1,0 +1,2 @@
+# Windows 용 스크립트는 CRLF 로 둔다. ps1 은 PowerShell 5.1 때문에 BOM 도 필요하다.
+*.bat text eol=crlf

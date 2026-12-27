@@ -17,7 +17,7 @@ Git 이나 Python 이 없어도 된다. 명령어를 몰라도 된다.
    - `Windows의 PC 보호` 창이 나오면 **추가 정보 > 실행** 을 누른다.
 2. Git 과 Python 최신 버전을 먼저 설치한다. 이미 있으면 다음으로 넘어간다.
    - `이 앱이 변경할 수 있도록 허용하시겠어요?` 가 나오면 **예** 를 누른다.
-3. 쓰는 제조사의 번호를 적고 Enter 를 누른다. 여러 개면 `1 2` 처럼 띄어 쓴다.
+3. 쓰는 제조사의 번호를 적고 Enter 를 누른다. 여러 개면 `1 2` 처럼 띄어 쓴다. ([아래 표](#제조사를-몇-개-쓰는지에-따라-고르기))
 4. J-Link 가 있으면 `y`, 없으면 `n` 을 적고 Enter 를 누른다.
 5. 끝날 때까지 기다린다. 받는 파일이 커서 시간이 걸린다.
 
@@ -25,19 +25,26 @@ Git 이나 Python 이 없어도 된다. 명령어를 몰라도 된다.
 
 > 설치 중 winget 패키지와 ST 번들의 사용권에 동의한 것으로 처리한다.
 
-<details>
-<summary>명령줄로 설치하기</summary>
+### 제조사를 몇 개 쓰는지에 따라 고르기
 
-```powershell
-.\setup.bat stm32 jlink
-.\setup.bat nxp jlink
-.\setup.bat ti zynq jlink
-.\setup.bat all
-```
+쓰는 제조사만 고르면 된다. 순서는 상관없고, 몇 개를 고르든 설치 방법은 같다.
 
-그룹 이름을 적으면 번호를 묻지 않는다. `jlink` 는 제조사와 상관없이 같은 J-Link 소프트웨어를 설치한다. `all` 은 아래 표의 그룹을 모두 설치한다.
+| 경우 | 예 | `setup.bat` 에서 적는 번호 | 명령줄로 할 때 |
+|---|---|---|---|
+| 하나 | ST | `1` | `.\setup.bat stm32` |
+| 둘 | ST, NXP | `1 2` | `.\setup.bat stm32 nxp` |
+| 셋 | ST, NXP, TI | `1 2 3` | `.\setup.bat stm32 nxp ti` |
+| 전부 | 모든 제조사 | `6` | `.\setup.bat all` |
 
-</details>
+**J-Link 는 제조사가 아니라 디버거다.** 어느 제조사와 써도 같은 J-Link 소프트웨어 하나만 설치한다. 가지고 있으면 이렇게 더한다.
+
+- `setup.bat` 을 더블클릭했을 때: J-Link 질문에 `y` 를 적는다.
+- 명령줄로 할 때: 맨 뒤에 `jlink` 를 붙인다. 예: `.\setup.bat stm32 nxp jlink`
+- 전부(`6`, `all`)를 고르면 J-Link 도 들어 있어서 따로 묻지 않는다. C# 용 .NET SDK 도 함께 설치한다.
+
+나중에 제조사가 늘면 `setup.bat` 을 다시 실행해 새 번호만 고른다. 이미 설치한 것은 그대로 둔다.
+
+명령줄에서 쓰는 이름은 `stm32`, `nxp`, `ti`, `zynq` (Zynq-7000), `zynqmp` (Zynq UltraScale+), `jlink` 다.
 
 ### 3. 결과 보기
 
@@ -83,7 +90,7 @@ Linux 와 macOS 는 `python3 tools/setup_tools.py --install <그룹>` 을 쓴다
 |---|---|---|
 | 공통 (항상) | Git, CMake, Ninja, Arm GNU Toolchain 15.2.Rel1, OpenOCD 0.12.0-7, VSCode, `cpptools`, `cortex-debug` | |
 | `stm32` | STM32CubeIDE for VSCode 확장 | |
-| `jlink` | SEGGER J-Link | |
+| `jlink` | SEGGER J-Link (제조사와 상관없이 하나) | |
 | `nxp` | MCUXpresso for VSCode 확장 | LinkServer (MCU-Link, LPC-Link2) |
 | `ti` | | Code Composer Studio (XDS110), UniFlash |
 | `zynq` | | Vitis Embedded (Zynq-7000, Cortex-A9) |
